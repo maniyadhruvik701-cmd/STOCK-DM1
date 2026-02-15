@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockK - Premium Access</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Auth Container -->
+    <div class="auth-container" id="auth-container">
+        <div class="forms-wrapper">
+            <!-- Sign In Form -->
+            <form action="#" class="sign-in-form" id="sign-in-form">
+                <h2 class="title">Sign in</h2>
+                <div class="input-field">
+                    <i class="fas fa-user"></i>
+                    <input type="email" id="signin-email" placeholder="Email" required />
+                </div>
+                <div class="input-field">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="signin-password" placeholder="Password" required />
+                </div>
+                <input type="submit" value="Login" class="btn solid" />
+                <p class="error-msg" id="signin-error"></p>
+                <div class="toggle-text">
+                    Don't have an account? <span id="sign-up-btn">Sign up</span>
+                </div>
+            </form>
+
+            <!-- Sign Up Form (Visual Only as per strict requirement) -->
+            <form action="#" class="sign-up-form" id="sign-up-form">
+                <h2 class="title">Sign up</h2>
+                <div class="input-field">
+                    <i class="fas fa-user"></i>
+                    <input type="text" placeholder="Username" />
+                </div>
+                <div class="input-field">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="Email" />
+                </div>
+                <div class="input-field">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Password" />
+                </div>
+                <input type="submit" value="Sign Up" class="btn solid" />
+                <div class="toggle-text">
+                    Already have an account? <span id="sign-in-btn">Sign in</span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard (Hidden by default) -->
+    <div class="dashboard" id="main-dashboard">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo-details">
+                <i class="fas fa-layer-group"></i>
+                <span class="logo_name">StockK</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active">
+                    <a href="#">
+                        <i class="fas fa-database"></i>
+                        <span class="links_name">Data</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-chart-bar"></i>
+                        <span class="links_name">Report</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-cog"></i>
+                        <span class="links_name">Settings</span>
+                    </a>
+                </li>
+                <li class="log_out" id="logout-btn">
+                    <a href="#">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="links_name">Log out</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <section class="home-section">
+            <nav>
+                <div class="sidebar-button">
+                    <i class="fas fa-bars sidebarBtn"></i>
+                    <span class="dashboard">Dashboard</span>
+                </div>
+                <div class="search-box">
+                    <input type="text" placeholder="Search...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="profile-details">
+                    <img src="https://ui-avatars.com/api/?name=Dhruvik+Maniya&background=random" alt="">
+                    <span class="admin_name">Dhruvik Maniya</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </nav>
+
+            <div class="home-content">
+                <!-- Report Section -->
+                <div id="dashboard-section">
+                    <div class="report-container-wrapper" style="padding: 20px;">
+                        <div class="excel-container" style="min-height: 80vh;">
+                            <div class="excel-header">
+                                <h2>Stock Report</h2>
+                            </div>
+
+                            <div class="report-controls-card">
+                                <div class="input-group">
+                                    <label>Start Date</label>
+                                    <input type="date" id="report-start-date" class="cell-input"
+                                        style="background:#fff; border:1px solid #ddd;">
+                                </div>
+                                <div class="input-group">
+                                    <label>End Date</label>
+                                    <input type="date" id="report-end-date" class="cell-input"
+                                        style="background:#fff; border:1px solid #ddd;">
+                                </div>
+                                <button id="generate-report-btn" class="btn-add"
+                                    style="height: 38px; margin-top: 22px;">
+                                    <i class="fas fa-sync-alt"></i> Generate Report
+                                </button>
+                            </div>
+
+                            <div class="table-wrapper" style="margin-top: 30px;">
+                                <table class="excel-table" id="report-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Design No</th>
+                                            <th>Total In</th>
+                                            <th>Total Out</th>
+                                            <th>Current Stock (PIS)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="report-body">
+                                        <tr>
+                                            <td colspan="4" style="text-align:center; padding: 20px; color:#888;">Select
+                                                dates and click Generate Report</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Entry Section (Excel Style) -->
+                <div id="data-entry-section" style="display: none;">
+                    <div class="excel-container">
+                        <div class="excel-header">
+                            <h2>Stock Data Entry</h2>
+                            <div style="display:flex;">
+                                <button class="btn-add" id="add-row-btn"><i class="fas fa-plus"></i> Add New</button>
+                                <button class="btn-add btn-add-bulk" id="add-50-btn"><i class="fas fa-layer-group"></i>
+                                    Add 50 Rows</button>
+                            </div>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="excel-table">
+                                <thead>
+                                    <tr>
+                                        <th>SR.NO</th>
+                                        <th>DATE</th>
+                                        <th>DESIGN NO</th>
+                                        <th>IMAGE</th>
+                                        <th>VENDOR NAME</th>
+                                        <th>STOCK PIS IN</th>
+                                        <th>STOCK PIS OUT</th>
+                                        <th>CURRENT STOCK</th>
+                                        <th>PLATFORM</th>
+                                        <th>OUT DATE</th>
+                                        <th>ACTION</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="excel-body">
+                                    <!-- Rows will be added dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- Pagination Controls -->
+                        <div class="pagination-container">
+                            <div class="page-info">
+                                Showing <span id="start-index">1</span> - <span id="end-index">15</span> of <span
+                                    id="total-rows">0</span> entries
+                            </div>
+                            <div class="pagination-controls">
+                                <button class="page-btn" id="prev-btn" disabled><i
+                                        class="fas fa-chevron-left"></i></button>
+                                <span id="page-numbers" style="display:flex; gap:5px;"></span>
+                                <button class="page-btn" id="next-btn"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                            <div class="jump-container">
+                                <span>Jump to:</span>
+                                <input type="number" id="jump-page-input" class="jump-input" placeholder="Page" min="1">
+                                <button class="page-btn" id="jump-btn">Go</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Firebase SDKs (Compat/Namespaced for direct file usage) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
